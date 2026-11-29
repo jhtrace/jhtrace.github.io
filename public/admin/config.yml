@@ -6,7 +6,7 @@ backend:
   repo: jhtrace/jhtrace.github.io
   branch: main
   # OAuth relay (Sveltia CMS Authenticator on Cloudflare Workers). See README.
-  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+  base_url: https://sveltia-cms-auth.wlgns2756.workers.dev
 
 site_url: https://jhtrace.github.io
 display_url: https://jhtrace.github.io
