@@ -115,6 +115,21 @@
       "date": "Nov 2026"
     },
     {
+      "title": "Polynomial ReDoS in the DBC signal-line parser",
+      "repo": "ebroecker/canmatrix #951",
+      "url": "https://github.com/ebroecker/canmatrix/issues/951",
+      "note": "reproduced upstream, fix PR #952 open",
+      "summary": "A crafted 325-byte DBC file pinned a CPU core for 20+ seconds through super-linear regex backtracking.",
+      "tags": [
+        "Python",
+        "DoS"
+      ],
+      "snippet": "SG_ line regex\n  (.+?) +(.+?) *:\n  ~O(n^5) backtracking\n  → CPU exhaustion DoS",
+      "featured": false,
+      "state": "fix PR open",
+      "date": "Nov 2026"
+    },
+    {
       "title": "Heap OOB write in the UNI v5 loader",
       "repo": "sezero/mikmod #93",
       "url": "https://github.com/sezero/mikmod/issues/93",
