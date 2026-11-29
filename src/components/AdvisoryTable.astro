@@ -3,13 +3,14 @@ import cv from '../data/cv.json';
 ---
 <div class="cve-wrap">
   <table class="cves">
-    <thead><tr><th>ID</th><th>Product</th><th>Vulnerability</th><th>Status</th><th>Date</th></tr></thead>
+    <thead><tr><th>ID</th><th>Product</th><th>Vulnerability</th><th>CVSS</th><th>Status</th><th>Date</th></tr></thead>
     <tbody>
       {cv.advisories.map((a) => (
         <tr>
           <td class="id">{a.url ? <a href={a.url}>{a.id}</a> : a.id}</td>
           <td>{a.product}</td>
           <td>{a.summary}</td>
+          <td>{a.cvss ? <span class={`sev ${({Critical:"high",High:"high",Medium:"med",Low:"low"})[a.severity] ?? "low"}`}>{a.severity} {Number(a.cvss).toFixed(1)}</span> : <span class="na">—</span>}</td>
           <td><span class="sev tbd">{a.status}</span></td>
           <td class="date">{a.date}</td>
         </tr>
@@ -17,4 +18,4 @@ import cv from '../data/cv.json';
     </tbody>
   </table>
 </div>
-<p class="cve-note">CVE IDs replace advisory IDs once assigned.</p>
+<p class="cve-note">CVE IDs replace advisory IDs once assigned. CVSS v3.1 scores are shown only where the advisory publishes one.</p>

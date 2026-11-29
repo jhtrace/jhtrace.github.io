@@ -125,6 +125,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .vc .cves .sev { display: inline-block; font-size: 12px; font-variant-numeric: tabular-nums; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
 .vc .sev.high { background: #fde8e4; color: #a3321b; }
 .vc .sev.med { background: #fdf1dc; color: #8a5a00; }
+.vc .sev.low { background: var(--c-chip); color: var(--c-muted); }
+.vc .cves .na { color: var(--c-muted); }
 .vc .sev.tbd { background: var(--c-chip); color: var(--c-accent); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vc .sev.high { background: #3a1d17; color: #ffab97; } :root:not([data-theme="light"]) .vc .sev.med { background: #33280f; color: #f2c66d; } }
 :root[data-theme="dark"] .vc .sev.high { background: #3a1d17; color: #ffab97; }

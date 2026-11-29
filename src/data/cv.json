@@ -47,6 +47,8 @@
       "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-h5w9-qxj8-jhxp",
       "product": "LibreDWG",
       "summary": "Heap use-after-free in DWG R2004 section decoding",
+      "severity": "Medium",
+      "cvss": 6.1,
       "status": "Published",
       "date": "Nov 2026"
     },
@@ -55,6 +57,8 @@
       "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-94fc-2292-hf2h",
       "product": "LibreDWG",
       "summary": "Heap out-of-bounds read when encoding VBA_PROJECT from DXF",
+      "severity": "Low",
+      "cvss": 3.2,
       "status": "Published",
       "date": "Nov 2026"
     },
@@ -63,6 +67,8 @@
       "url": "https://github.com/tsileo/microblog.pub/releases/tag/2.0.0-rc.13",
       "product": "microblog.pub",
       "summary": "Unauthenticated SSRF via redirect bypass (CVE requested by maintainer)",
+      "severity": "",
+      "cvss": null,
       "status": "Fixed",
       "date": "Nov 2026"
     },
@@ -71,6 +77,8 @@
       "url": "",
       "product": "TimeTracker",
       "summary": "Missing authorization check lets any user reject others' approvals",
+      "severity": "",
+      "cvss": null,
       "status": "Accepted (private)",
       "date": "Nov 2026"
     }
