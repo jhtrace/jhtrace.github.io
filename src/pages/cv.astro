@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import AdvisoryTable from '../components/AdvisoryTable.astro';
+import profile from '../data/profile.json';
+import cv from '../data/cv.json';
+
+const base = import.meta.env.BASE_URL;
+const sections = [
+  ['cv-biography', 'Biography'], ['cv-experience', 'Experience'], ['cv-education', 'Education'],
+  ['cv-publications', 'Publications'], ['cv-advisories', 'Advisories'], ['cv-reports', 'Security Reports'],
+  ['cv-service', 'Leadership & Service'], ['cv-certifications', 'Certifications'],
+];
+---
+<Base title="CV" current="cv" description={profile.biography}>
+  <div class="cv">
+    <aside class="cv-side">
+      <img class="cv-photo" src={`${base}avatar.jpg`} alt={`Portrait of ${profile.name}`} width="96" height="96" />
+      <h1>{profile.name}</h1>
+      <p>{profile.role}</p>
+      <p>{profile.location}</p>
+      <p>{profile.email}</p>
+      <div class="cv-cta"><a class="btn" href={profile.github}>GitHub</a><a class="btn" href={base}>Home</a></div>
+      <nav aria-label="CV sections">{sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+    </aside>
+    <div class="cv-main">
+      <section id="cv-biography"><h2>Biography</h2><p style="margin:0;max-width:62ch">{profile.biography}</p></section>
+
+      <section id="cv-experience"><h2>Experience</h2>
+        <ul class="tl">{cv.experience.map((e) => (
+          <li><div class="top"><b>{e.title}</b><span>{e.period}</span></div><span class="org">{e.org}</span>
+            {e.points.length > 0 && <ul>{e.points.map((p) => <li>{p}</li>)}</ul>}</li>
+        ))}</ul>
+      </section>
+
+      <section id="cv-education"><h2>Education</h2>
+        <ul class="tl">{cv.education.map((e) => (
+          <li><div class="top"><b>{e.title}</b><span>{e.period}</span></div><span class="org">{e.org}</span>
+            {e.points.length > 0 && <ul>{e.points.map((p) => <li>{p}</li>)}</ul>}</li>
+        ))}</ul>
+      </section>
+
+      <section id="cv-publications"><h2>Publications</h2>
+        <ul class="pubs">{cv.publications.map((p) => (
+          <li><span class="t">{p.title}</span><span class="m"><span class="k">{p.kind}</span>{p.venue}</span></li>
+        ))}</ul>
+      </section>
+
+      <section id="cv-advisories"><h2>Security Advisories</h2><AdvisoryTable /></section>
+
+      <section id="cv-reports"><h2>Open Source Security Reports</h2>
+        <ul class="plain">{cv.reports.map((r) => (
+          <li><span><a href={r.url}>{r.title}</a><span class="s">{r.repo} · {r.note}</span></span><span class="d">2026</span></li>
+        ))}</ul>
+      </section>
+
+      <section id="cv-service"><h2>Leadership &amp; Service</h2>
+        <ul class="plain">{cv.service.map((s) => (
+          <li><span>{s.title}<span class="s">{s.org}</span></span><span class="d">{s.period}</span></li>
+        ))}</ul>
+      </section>
+
+      <section id="cv-certifications"><h2>Certifications</h2>
+        <ul class="plain">{cv.certifications.map((c) => (
+          <li><span>{c.title}<span class="s">{c.org}</span></span><time>{c.period}</time></li>
+        ))}</ul>
+      </section>
+    </div>
+  </div>
+</Base>

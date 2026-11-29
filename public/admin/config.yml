@@ -1,0 +1,115 @@
+# Web editor at /admin. Sign-in is through GitHub, so GitHub's own
+# two-factor authentication (GitHub Mobile approval or an authenticator app)
+# applies to every login. Only accounts with write access to this repo can save.
+backend:
+  name: github
+  repo: jhtrace/jhtrace.github.io
+  branch: main
+  # OAuth relay (Sveltia CMS Authenticator on Cloudflare Workers). See README.
+  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+
+site_url: https://jhtrace.github.io
+display_url: https://jhtrace.github.io
+logo_url: /avatar.jpg
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: description, label: Summary, widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: site
+    label: Profile & CV
+    editor: { preview: false }
+    files:
+      - name: profile
+        label: Profile
+        file: src/data/profile.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: handle, label: Handle, widget: string }
+          - { name: role, label: Role, widget: string }
+          - { name: status, label: Status line, widget: string }
+          - { name: location, label: Location, widget: string }
+          - { name: email, label: Public email, widget: string }
+          - { name: github, label: GitHub URL, widget: string }
+          - { name: headline, label: Headline, widget: string }
+          - { name: headlineAccent, label: Headline accent, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: biography, label: Biography, widget: text }
+      - name: cv
+        label: CV
+        file: src/data/cv.json
+        fields:
+          - { name: updated, label: Last updated, widget: string }
+          - name: experience
+            label: Experience
+            widget: list
+            summary: "{{title}} · {{org}}"
+            fields: &timeline
+              - { name: title, label: Title, widget: string }
+              - { name: org, label: Organization, widget: string }
+              - { name: period, label: Period, widget: string }
+              - { name: points, label: Details, widget: list, required: false }
+          - { name: education, label: Education, widget: list, summary: "{{title}}", fields: *timeline }
+          - name: publications
+            label: Publications
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: kind, label: Type, widget: select, options: [Journal, Conference, Thesis, Preprint] }
+              - { name: venue, label: Venue, widget: string }
+          - name: advisories
+            label: Security advisories / CVEs
+            widget: list
+            summary: "{{id}} · {{product}}"
+            fields:
+              - { name: id, label: "CVE or GHSA ID", widget: string }
+              - { name: url, label: Link, widget: string, required: false }
+              - { name: product, label: Product, widget: string }
+              - { name: summary, label: Vulnerability, widget: string }
+              - { name: status, label: Status, widget: select, options: [Published, Fixed, Accepted, Reported] }
+          - name: reports
+            label: Open source security reports
+            widget: list
+            summary: "{{repo}} · {{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: repo, label: "Repo and issue", widget: string }
+              - { name: url, label: Link, widget: string }
+              - { name: note, label: Outcome, widget: string }
+              - { name: summary, label: Summary, widget: string }
+              - { name: tags, label: Tags, widget: list }
+              - { name: snippet, label: Card snippet, widget: text, required: false }
+              - { name: featured, label: Show on home page, widget: boolean, default: false }
+          - name: service
+            label: Leadership & service
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: org, label: Organization, widget: string }
+              - { name: period, label: Period, widget: string }
+          - name: certifications
+            label: Certifications
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: org, label: Issuer, widget: string }
+              - { name: period, label: Date, widget: string }

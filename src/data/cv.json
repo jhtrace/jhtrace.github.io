@@ -1,0 +1,35 @@
+{
+  "updated": "2026-11",
+  "experience": [
+    { "title": "EDR Developer", "org": "AhnLab", "period": "Mar 2024 – Present", "points": ["Endpoint Detection and Response development"] },
+    { "title": "DRM Developer", "org": "MarkAny", "period": "Dec 2022 – Feb 2024", "points": ["Document security (DRM) and secure certificate issuance"] }
+  ],
+  "education": [
+    { "title": "M.S. in Software", "org": "Graduate School of SW·AI Convergence, Korea University, Seoul", "period": "Sep 2023 – Feb 2026", "points": ["Advisor: Prof. Heejo Lee", "Thesis: Federated Learning-Based Malware Family Classification: An Empirical Evaluation of CNN Models"] }
+  ],
+  "publications": [
+    { "title": "Federated Learning-Based Malware Family Classification: An Empirical Evaluation of CNN Models", "kind": "Thesis", "venue": "Master's thesis, Korea University, Feb 2026" },
+    { "title": "An Image-Based CNN Federated Learning Framework for Detecting Privacy-Infringing Malware", "kind": "Conference", "venue": "Proceedings of ASK 2025, Vol. 32, No. 1, May 2025" }
+  ],
+  "advisories": [
+    { "id": "GHSA-h5w9-qxj8-jhxp", "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-h5w9-qxj8-jhxp", "product": "LibreDWG", "summary": "Heap use-after-free in DWG R2004 section decoding", "status": "Published" },
+    { "id": "GHSA-94fc-2292-hf2h", "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-94fc-2292-hf2h", "product": "LibreDWG", "summary": "Heap out-of-bounds read when encoding VBA_PROJECT from DXF", "status": "Published" },
+    { "id": "CVE pending", "url": "", "product": "microblog.pub", "summary": "Unauthenticated SSRF via redirect bypass, fixed in 2.0.0-rc.13", "status": "Fixed" },
+    { "id": "GHSA-7cx3-pj5m-7982", "url": "", "product": "TimeTracker", "summary": "Missing authorization check lets any user reject others' approvals", "status": "Accepted" }
+  ],
+  "reports": [
+    { "title": "Heap OOB write in the UNI v5 loader", "repo": "sezero/mikmod #93", "url": "https://github.com/sezero/mikmod/issues/93", "note": "fixed upstream, credited", "summary": "A wrong realloc condition caused out-of-bounds writes and an uninitialized free.", "tags": ["C", "Memory safety"], "snippet": "loadinstr5()  UNI v5\n  wh[] grows by 64\n  realloc check off by u\n  → heap OOB write, bad free", "featured": true },
+    { "title": "Heap OOB read in MMCMP unpacking", "repo": "Konstanty/libmodplug #113", "url": "https://github.com/Konstanty/libmodplug/issues/113", "note": "fixed in 941008d", "summary": "A residual case left after an earlier fix read a subblock header past the buffer.", "tags": ["C++", "Memory safety"], "snippet": "MMCMP_Unpack()\n  read subblock header\n  before bounds check ✗\n  fixed in 941008d", "featured": true },
+    { "title": "OOB read in XML archive signature check", "repo": "boostorg/serialization #392", "url": "https://github.com/boostorg/serialization/issues/392", "note": "fixed in #394", "summary": "A twin of an earlier bug that the original fix missed.", "tags": ["C++", "Boost"], "snippet": "basic_xml_grammar::init()\n  signature check\n  reads past input ✗\n  missed twin of #257", "featured": true },
+    { "title": "Unbounded recursion on cyclic registry subkey lists", "repo": "williballenthin/python-registry #114", "url": "https://github.com/williballenthin/python-registry/issues/114", "note": "fixed in a0d5698", "summary": "A self-referencing hive caused a stack-exhaustion DoS.", "tags": ["Python", "Windows Registry"], "snippet": "ri → ri → ri → …\n  RecursionError\n  fix: reject nested ri lists", "featured": false }
+  ],
+  "service": [
+    { "title": "Secretary General", "org": "Korea University Alumni Association", "period": "Present" },
+    { "title": "External Advisory Committee Member", "org": "Graduate School of Law, Yonsei University", "period": "Present" },
+    { "title": "Vice President", "org": "IT Graduate School Council (Korea, Yonsei, Sogang, Hanyang, Sungkyunkwan)", "period": "Former" },
+    { "title": "President, Graduate Student Council", "org": "Graduate School of SW·AI Convergence, Korea University", "period": "Former" }
+  ],
+  "certifications": [
+    { "title": "Engineer Information Processing", "org": "HRD Korea", "period": "Sep 2025" }
+  ]
+}

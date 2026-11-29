@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+{posts.length === 0 ? (
+  <p class="empty">No posts yet.</p>
+) : (
+  <ul class="posts">
+    {posts.map((p) => (
+      <li><a href={`${base}blog/${p.id}/`}><span class="t">{p.data.title}</span><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></a></li>
+    ))}
+  </ul>
+)}

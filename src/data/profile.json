@@ -1,0 +1,13 @@
+{
+  "name": "Jeehoon Kim",
+  "handle": "jhtrace",
+  "role": "EDR Developer, AhnLab",
+  "status": "EDR developer at AhnLab · Seoul",
+  "location": "Seoul, South Korea",
+  "email": "wlgns2756@gmail.com",
+  "github": "https://github.com/jhtrace",
+  "headline": "Always digging into the",
+  "headlineAccent": "root cause.",
+  "intro": "I'm Jeehoon Kim, a software engineer working on Windows internals, kernel debugging, crash dump analysis and endpoint security. I also research ML-based malware classification.",
+  "biography": "Jeehoon Kim is a software engineer at AhnLab, where he develops Endpoint Detection and Response (EDR) software. His interests are Windows internals, kernel debugging, crash dump analysis and endpoint security. He previously worked on DRM at MarkAny. He received an M.S. in Software from the Graduate School of SW·AI Convergence at Korea University under Prof. Heejo Lee, with research on federated learning for malware classification."
+}
