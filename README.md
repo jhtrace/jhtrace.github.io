@@ -9,6 +9,13 @@ Built with [Astro](https://astro.build) and deployed to GitHub Pages.
   Posts, profile and CV are all editable there. Saving commits to `main`, which redeploys the site.
 - **By hand:** posts live in `src/content/posts/*.md`; profile and CV in `src/data/profile.json` and `src/data/cv.json`.
 
+## Writing posts
+
+- Start a vulnerability write-up from `templates/vulnerability-writeup.md`: copy it to
+  `src/content/posts/<name>.md`. Keep `draft: true` until it is ready.
+- Code blocks: ` ```c title="src/file.c" {3,7-9} ` shows a file name and highlights lines 3 and 7–9.
+  ` ```diff ` colors added and removed lines.
+
 ## Local development
 
 ```sh
