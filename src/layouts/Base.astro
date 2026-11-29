@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL;
         <slot />
         <footer>
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>{profile.email} · <a href={profile.github}>github.com/{profile.handle}</a> · <a href={`${base}rss.xml`}>RSS</a></span>
+          <span>{profile.email} · <a href={profile.github}>github.com/{profile.handle}</a> · <a href={`${base}rss.xml`}>RSS</a> · <a href={`${base}admin/`} rel="nofollow">Write</a></span>
         </footer>
       </div>
     </div>
