@@ -84,6 +84,7 @@ collections:
               - { name: product, label: Product, widget: string }
               - { name: summary, label: Vulnerability, widget: string }
               - { name: status, label: Status, widget: select, options: [Published, Fixed, Accepted, "Accepted (private)", Reported] }
+              - { name: date, label: "Date (e.g. Nov 2026)", widget: string }
           - name: reports
             label: Open source security reports
             widget: list
@@ -97,6 +98,7 @@ collections:
               - { name: tags, label: Tags, widget: list }
               - { name: snippet, label: Card snippet, widget: text, required: false }
               - { name: state, label: State, widget: select, options: [fixed, fix PR open, reported] }
+              - { name: date, label: "Date (e.g. Nov 2026)", widget: string }
               - { name: featured, label: Show on home page, widget: boolean, default: false }
           - name: service
             label: Leadership & service

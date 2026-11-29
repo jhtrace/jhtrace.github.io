@@ -47,28 +47,32 @@
       "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-h5w9-qxj8-jhxp",
       "product": "LibreDWG",
       "summary": "Heap use-after-free in DWG R2004 section decoding",
-      "status": "Published"
+      "status": "Published",
+      "date": "Nov 2026"
     },
     {
       "id": "GHSA-94fc-2292-hf2h",
       "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-94fc-2292-hf2h",
       "product": "LibreDWG",
       "summary": "Heap out-of-bounds read when encoding VBA_PROJECT from DXF",
-      "status": "Published"
+      "status": "Published",
+      "date": "Nov 2026"
     },
     {
       "id": "Fixed in 2.0.0-rc.13",
       "url": "https://github.com/tsileo/microblog.pub/releases/tag/2.0.0-rc.13",
       "product": "microblog.pub",
       "summary": "Unauthenticated SSRF via redirect bypass (CVE requested by maintainer)",
-      "status": "Fixed"
+      "status": "Fixed",
+      "date": "Nov 2026"
     },
     {
       "id": "GHSA-7cx3-pj5m-7982",
       "url": "",
       "product": "TimeTracker",
       "summary": "Missing authorization check lets any user reject others' approvals",
-      "status": "Accepted (private)"
+      "status": "Accepted (private)",
+      "date": "Nov 2026"
     }
   ],
   "reports": [
@@ -84,7 +88,8 @@
       ],
       "snippet": "read_rle_data()\n  bound checked per packet\n  not per chunk ✗\n  → heap OOB write",
       "featured": true,
-      "state": "fix PR open"
+      "state": "fix PR open",
+      "date": "Nov 2026"
     },
     {
       "title": "Stack overflow in the PNM ASCII reader",
@@ -98,7 +103,8 @@
       ],
       "snippet": "read_text_row()\n  char buf[16];\n  buf[i++] = c;  ✗\n  → stack OOB write",
       "featured": false,
-      "state": "fix PR open"
+      "state": "fix PR open",
+      "date": "Nov 2026"
     },
     {
       "title": "Heap OOB write in the UNI v5 loader",
@@ -112,7 +118,8 @@
       ],
       "snippet": "loadinstr5()  UNI v5\n  wh[] grows by 64\n  realloc check off by u\n  → heap OOB write, bad free",
       "featured": true,
-      "state": "fixed"
+      "state": "fixed",
+      "date": "Nov 2026"
     },
     {
       "title": "Heap OOB read in MMCMP unpacking",
@@ -126,7 +133,8 @@
       ],
       "snippet": "MMCMP_Unpack()\n  read subblock header\n  before bounds check ✗\n  fixed in 941008d",
       "featured": false,
-      "state": "fixed"
+      "state": "fixed",
+      "date": "Nov 2026"
     },
     {
       "title": "OOB read in XML archive signature check",
@@ -140,7 +148,8 @@
       ],
       "snippet": "basic_xml_grammar::init()\n  signature check\n  reads past input ✗\n  missed twin of #257",
       "featured": true,
-      "state": "fixed"
+      "state": "fixed",
+      "date": "Nov 2026"
     },
     {
       "title": "Unbounded recursion on cyclic registry subkey lists",
@@ -154,7 +163,8 @@
       ],
       "snippet": "ri → ri → ri → …\n  RecursionError\n  fix: reject nested ri lists",
       "featured": false,
-      "state": "fixed"
+      "state": "fixed",
+      "date": "Nov 2026"
     }
   ],
   "service": [

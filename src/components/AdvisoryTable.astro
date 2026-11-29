@@ -3,7 +3,7 @@ import cv from '../data/cv.json';
 ---
 <div class="cve-wrap">
   <table class="cves">
-    <thead><tr><th>ID</th><th>Product</th><th>Vulnerability</th><th>Status</th></tr></thead>
+    <thead><tr><th>ID</th><th>Product</th><th>Vulnerability</th><th>Status</th><th>Date</th></tr></thead>
     <tbody>
       {cv.advisories.map((a) => (
         <tr>
@@ -11,6 +11,7 @@ import cv from '../data/cv.json';
           <td>{a.product}</td>
           <td>{a.summary}</td>
           <td><span class="sev tbd">{a.status}</span></td>
+          <td class="date">{a.date}</td>
         </tr>
       ))}
     </tbody>

@@ -35,7 +35,7 @@ const featured = cv.reports.filter((r) => r.featured).slice(0, 3);
       {featured.map((r) => (
         <a class="card" href={r.url}>
           <div class="thumb">{r.snippet}</div>
-          <span class="repo">{r.repo} · {r.state}</span>
+          <span class="repo">{r.repo} · {r.state} · {r.date}</span>
           <h3>{r.title}</h3>
           <p>{r.summary}</p>
           <div class="chips">{r.tags.map((t) => <span class="chip">{t}</span>)}</div>

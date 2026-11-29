@@ -120,6 +120,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .vc .cves th { text-align: left; font-weight: 500; color: var(--c-muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--c-rule); white-space: nowrap; }
 .vc .cves td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--c-rule); vertical-align: baseline; }
 .vc .cves .id a { color: inherit; }
+.vc .cves .date { color: var(--c-muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .vc .cves .id { font-family: var(--mono); font-size: 13px; color: var(--c-accent); white-space: nowrap; }
 .vc .cves .sev { display: inline-block; font-size: 12px; font-variant-numeric: tabular-nums; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
 .vc .sev.high { background: #fde8e4; color: #a3321b; }
