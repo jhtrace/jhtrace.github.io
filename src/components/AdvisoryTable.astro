@@ -1,0 +1,19 @@
+---
+import cv from '../data/cv.json';
+---
+<div class="cve-wrap">
+  <table class="cves">
+    <thead><tr><th>ID</th><th>Product</th><th>Vulnerability</th><th>Status</th></tr></thead>
+    <tbody>
+      {cv.advisories.map((a) => (
+        <tr>
+          <td class="id">{a.url ? <a href={a.url}>{a.id}</a> : a.id}</td>
+          <td>{a.product}</td>
+          <td>{a.summary}</td>
+          <td><span class="sev tbd">{a.status}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="cve-note">CVE IDs replace advisory IDs once assigned.</p>
