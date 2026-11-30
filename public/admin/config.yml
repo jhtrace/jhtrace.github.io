@@ -118,3 +118,11 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: org, label: Issuer, widget: string }
               - { name: period, label: Date, widget: string }
+      - name: seo
+        label: Search (Google)
+        file: src/data/seo.json
+        fields:
+          - { name: siteName, label: Site name shown in search, widget: string }
+          - { name: alternateNames, label: Other names people search, widget: list, required: false }
+          - { name: googleSiteVerification, label: Google Search Console verification code, widget: string, required: false, hint: "Only the content value of the meta tag, e.g. AbC123..." }
+          - { name: sameAs, label: Profile links (GitHub etc.), widget: list, required: false }

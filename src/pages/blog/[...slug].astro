@@ -12,7 +12,7 @@ const { Content } = await render(post);
 const base = import.meta.env.BASE_URL;
 const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
-<Base title={post.data.title} current="blog" description={post.data.description}>
+<Base title={post.data.title} current="blog" description={post.data.description} type="article" published={post.data.date}>
   <article style="display:flex;flex-direction:column;gap:32px">
     <header class="post-head">
       <a class="back" href={`${base}blog/`} style="font-size:14px;color:var(--c-muted)">← Writing</a>
