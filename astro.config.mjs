@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // Code blocks in posts. Fence options, all optional:
 //   ```c title="src/foo.c" {3,7-9}
@@ -52,8 +53,10 @@ const codeExtras = {
 };
 
 // When a custom domain is added later, change `site` to it and add public/CNAME.
+// Canonical URLs, the sitemap and robots.txt all follow this value.
 export default defineConfig({
   site: 'https://jhtrace.github.io',
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin/') })],
   markdown: {
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
