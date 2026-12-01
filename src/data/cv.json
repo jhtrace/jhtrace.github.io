@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11",
+  "updated": "2026-12",
   "experience": [
     {
       "title": "Security Software Engineer",
@@ -42,6 +42,16 @@
     }
   ],
   "advisories": [
+    {
+      "id": "GHSA-66cg-m8x2-gh5g",
+      "url": "https://github.com/Taskosaur/Taskosaur/security/advisories/GHSA-66cg-m8x2-gh5g",
+      "product": "Taskosaur",
+      "summary": "Cross-tenant IDOR in the automation module exposes other organizations' rules",
+      "severity": "",
+      "cvss": null,
+      "status": "Published",
+      "date": "Dec 2026"
+    },
     {
       "id": "GHSA-h5w9-qxj8-jhxp",
       "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-h5w9-qxj8-jhxp",
@@ -100,10 +110,25 @@
       "date": "Nov 2026"
     },
     {
+      "title": "Heap OOB write in the MIDI aftertouch handler",
+      "repo": "Wohlstand/libADLMIDI",
+      "url": "https://github.com/Wohlstand/libADLMIDI/commit/ef1553de2c8e23abc198e46820903a80d2ffab3e",
+      "note": "reported privately, fixed in ef1553d and synced to libOPNMIDI, libEDMIDI, SDL-Mixer-X",
+      "summary": "An unmasked note byte indexed a 128-entry array, letting a crafted MIDI file write up to 127 bytes past it with chosen values.",
+      "tags": [
+        "C++",
+        "Memory safety"
+      ],
+      "snippet": "handleEvent()  0xAn\n  reserve_note_att[note]\n  note not masked to 7 bits ✗\n  → heap OOB write",
+      "featured": false,
+      "state": "fixed",
+      "date": "Dec 2026"
+    },
+    {
       "title": "Heap overflow in the TARGA RLE reader",
       "repo": "boostorg/gil #821",
       "url": "https://github.com/boostorg/gil/pull/821",
-      "note": "reported to maintainers, fix PR open",
+      "note": "fixed in #821, merged",
       "summary": "RLE chunks near the end of an image wrote past the decoded buffer, with attacker-controlled length and bytes.",
       "tags": [
         "C++",
@@ -111,14 +136,14 @@
       ],
       "snippet": "read_rle_data()\n  bound checked per packet\n  not per chunk ✗\n  → heap OOB write",
       "featured": true,
-      "state": "fix PR open",
+      "state": "fixed",
       "date": "Nov 2026"
     },
     {
       "title": "Stack overflow in the PNM ASCII reader",
       "repo": "boostorg/gil #822",
       "url": "https://github.com/boostorg/gil/pull/822",
-      "note": "reported to maintainers, fix PR open",
+      "note": "fixed in #822, merged",
       "summary": "A sample written with 16 or more digits overran a fixed stack buffer.",
       "tags": [
         "C++",
@@ -126,7 +151,7 @@
       ],
       "snippet": "read_text_row()\n  char buf[16];\n  buf[i++] = c;  ✗\n  → stack OOB write",
       "featured": false,
-      "state": "fix PR open",
+      "state": "fixed",
       "date": "Nov 2026"
     },
     {
