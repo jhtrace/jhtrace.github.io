@@ -85,6 +85,21 @@
   ],
   "reports": [
     {
+      "title": "NULL dereference in the comedi adv_pci1710 command test",
+      "repo": "Linux kernel · comedi",
+      "url": "https://lore.kernel.org/all/?q=s%3A%22comedi%3A+adv_pci1710%3A+prevent+NULL+deref+in+command+test%22",
+      "note": "patch reviewed and sent upstream by the comedi maintainer, Cc stable",
+      "summary": "COMEDI_CMDTEST allows a NULL channel list, but adv_pci1710 checked it unconditionally, so a local user could crash the kernel through the ioctl.",
+      "tags": [
+        "C",
+        "Linux kernel"
+      ],
+      "snippet": "pci1710_ai_cmdtest()\n  step 5: check chanlist\n  cmd->chanlist == NULL ✗\n  → kernel NULL deref",
+      "featured": true,
+      "state": "patch accepted",
+      "date": "Nov 2026"
+    },
+    {
       "title": "Heap overflow in the TARGA RLE reader",
       "repo": "boostorg/gil #821",
       "url": "https://github.com/boostorg/gil/pull/821",
