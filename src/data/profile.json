@@ -8,6 +8,6 @@
   "github": "https://github.com/jhtrace",
   "headline": "Security engineer, working",
   "headlineAccent": "close to the system.",
-  "intro": "I'm Jeehoon Kim. I build EDR software and work across systems and software security, from endpoint defense to vulnerability research in open-source software.",
-  "biography": "Jeehoon Kim is a security software engineer at an endpoint security company in Pangyo, where he builds Endpoint Detection and Response (EDR) software. He focuses on systems and software security, from endpoint defense to vulnerability research, and has reported security issues in open-source projects such as LibreDWG, Boost, and mikmod. Previously he worked on DRM at MarkAny. He holds an M.S. in Software from Korea University, advised by Prof. Heejo Lee, with research on federated learning for malware classification."
+  "intro": "I'm Jeehoon Kim. I build security software and work across systems and software security, from defensive software to vulnerability research in open-source software.",
+  "biography": "Jeehoon Kim is a security software engineer at a security software company, where he develops security products. He focuses on systems and software security, from defensive software to vulnerability research, and has reported security issues in open-source projects such as LibreDWG, Boost, and mikmod. Previously he worked on DRM at MarkAny. He holds an M.S. in Software from Korea University, advised by Prof. Heejo Lee, with research on federated learning for malware classification."
 }

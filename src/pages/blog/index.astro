@@ -4,7 +4,7 @@ import PostList from '../../components/PostList.astro';
 import { getPublishedPosts } from '../../lib/posts';
 const posts = await getPublishedPosts();
 ---
-<Base title="Writing" current="blog" description="Notes on Windows internals, crash dumps, endpoint security and the bugs I find, by Jeehoon Kim (JH Trace).">
-  <section class="post-head"><h1>Writing</h1><p class="meta">Notes on Windows internals, crash dumps, endpoint security and the bugs I find.</p></section>
+<Base title="Writing" current="blog" description="Notes on Windows internals, crash dumps, systems security and the bugs I find, by Jeehoon Kim (JH Trace).">
+  <section class="post-head"><h1>Writing</h1><p class="meta">Notes on Windows internals, crash dumps, systems security and the bugs I find.</p></section>
   <section><PostList posts={posts} /></section>
 </Base>
