@@ -31,7 +31,6 @@ const person = {
   url: home,
   image,
   jobTitle: profile.role,
-  email: `mailto:${profile.email}`,
   sameAs,
 };
 const graph: Record<string, unknown>[] = [
@@ -114,7 +113,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
         <slot />
         <footer>
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>{profile.email} · <a href={profile.github}>github.com/{profile.handle}</a> · <a href={`${base}rss.xml`}>RSS</a> · <a href={`${base}admin/`} rel="nofollow">Write</a></span>
+          <span><a href={profile.github}>github.com/{profile.handle}</a> · <a href={`${base}rss.xml`}>RSS</a> · <a href={`${base}admin/`} rel="nofollow">Write</a></span>
         </footer>
       </div>
     </div>

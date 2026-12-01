@@ -45,7 +45,6 @@ collections:
           - { name: role, label: Role, widget: string }
           - { name: status, label: Status line, widget: string }
           - { name: location, label: Location, widget: string }
-          - { name: email, label: Public email, widget: string }
           - { name: github, label: GitHub URL, widget: string }
           - { name: headline, label: Headline, widget: string }
           - { name: headlineAccent, label: Headline accent, widget: string }

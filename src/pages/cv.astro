@@ -18,7 +18,6 @@ const sections = [
       <h1>{profile.name}</h1>
       <p>{profile.role}</p>
       <p>{profile.location}</p>
-      <p>{profile.email}</p>
       <div class="cv-cta"><a class="btn" href={profile.github}>GitHub</a><a class="btn" href={base}>Home</a></div>
       <nav aria-label="CV sections">{sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
     </aside>
