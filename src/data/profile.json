@@ -1,0 +1,11 @@
+{
+  "name": "jhtrace",
+  "handle": "jhtrace",
+  "role": "Kernel & Windows developer",
+  "status": "Kernel & Windows · low-level by choice",
+  "github": "https://github.com/jhtrace",
+  "headline": "I like kernels, Windows,",
+  "headlineAccent": "and the bugs in between.",
+  "intro": "Someone who enjoys kernel development and Windows development: drivers, OS internals, and the low-level bugs found along the way. Some of those bugs get reported upstream and end up here.",
+  "biography": "Someone who enjoys kernel development and Windows development. Spends most of the time close to the OS, reading internals, writing low-level code, and occasionally finding memory-safety bugs in open-source projects and reporting them upstream."
+}

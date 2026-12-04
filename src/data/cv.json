@@ -1,0 +1,192 @@
+{
+  "updated": "2026-12",
+  "advisories": [
+    {
+      "id": "GHSA-66cg-m8x2-gh5g",
+      "url": "https://github.com/Taskosaur/Taskosaur/security/advisories/GHSA-66cg-m8x2-gh5g",
+      "product": "Taskosaur",
+      "summary": "Cross-tenant IDOR in the automation module exposes other organizations' rules",
+      "severity": "",
+      "cvss": null,
+      "status": "Published",
+      "date": "Dec 2026"
+    },
+    {
+      "id": "GHSA-h5w9-qxj8-jhxp",
+      "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-h5w9-qxj8-jhxp",
+      "product": "LibreDWG",
+      "summary": "Heap use-after-free in DWG R2004 section decoding",
+      "severity": "Medium",
+      "cvss": 6.1,
+      "status": "Published",
+      "date": "Nov 2026"
+    },
+    {
+      "id": "GHSA-94fc-2292-hf2h",
+      "url": "https://github.com/LibreDWG/libredwg/security/advisories/GHSA-94fc-2292-hf2h",
+      "product": "LibreDWG",
+      "summary": "Heap out-of-bounds read when encoding VBA_PROJECT from DXF",
+      "severity": "Low",
+      "cvss": 3.2,
+      "status": "Published",
+      "date": "Nov 2026"
+    },
+    {
+      "id": "Fixed in 2.0.0-rc.13",
+      "url": "https://github.com/tsileo/microblog.pub/releases/tag/2.0.0-rc.13",
+      "product": "microblog.pub",
+      "summary": "Unauthenticated SSRF via redirect bypass (CVE requested by maintainer)",
+      "severity": "",
+      "cvss": null,
+      "status": "Fixed",
+      "date": "Nov 2026"
+    },
+    {
+      "id": "GHSA-7cx3-pj5m-7982",
+      "url": "",
+      "product": "TimeTracker",
+      "summary": "Missing authorization check lets any user reject others' approvals",
+      "severity": "",
+      "cvss": null,
+      "status": "Accepted (private)",
+      "date": "Nov 2026"
+    }
+  ],
+  "reports": [
+    {
+      "title": "Heap OOB write in the MIDI aftertouch handler",
+      "repo": "Wohlstand/libADLMIDI",
+      "url": "https://github.com/Wohlstand/libADLMIDI/commit/ef1553de2c8e23abc198e46820903a80d2ffab3e",
+      "note": "reported privately, fixed in ef1553d and synced to libOPNMIDI, libEDMIDI, SDL-Mixer-X",
+      "summary": "An unmasked note byte indexed a 128-entry array, letting a crafted MIDI file write up to 127 bytes past it with chosen values.",
+      "tags": [
+        "C++",
+        "Memory safety"
+      ],
+      "snippet": "handleEvent()  0xAn\n  reserve_note_att[note]\n  note not masked to 7 bits ✗\n  → heap OOB write",
+      "featured": false,
+      "state": "fixed",
+      "date": "Dec 2026"
+    },
+    {
+      "title": "Heap overflow in the TARGA RLE reader",
+      "repo": "boostorg/gil #821",
+      "url": "https://github.com/boostorg/gil/pull/821",
+      "note": "fixed in #821, merged",
+      "summary": "RLE chunks near the end of an image wrote past the decoded buffer, with attacker-controlled length and bytes.",
+      "tags": [
+        "C++",
+        "Boost"
+      ],
+      "snippet": "read_rle_data()\n  bound checked per packet\n  not per chunk ✗\n  → heap OOB write",
+      "featured": true,
+      "state": "fixed",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Stack overflow in the PNM ASCII reader",
+      "repo": "boostorg/gil #822",
+      "url": "https://github.com/boostorg/gil/pull/822",
+      "note": "fixed in #822, merged",
+      "summary": "A sample written with 16 or more digits overran a fixed stack buffer.",
+      "tags": [
+        "C++",
+        "Boost"
+      ],
+      "snippet": "read_text_row()\n  char buf[16];\n  buf[i++] = c;  ✗\n  → stack OOB write",
+      "featured": false,
+      "state": "fixed",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Polynomial ReDoS in the DBC signal-line parser",
+      "repo": "ebroecker/canmatrix #951",
+      "url": "https://github.com/ebroecker/canmatrix/issues/951",
+      "note": "reproduced upstream, fix PR #952 open",
+      "summary": "A crafted 325-byte DBC file pinned a CPU core for 20+ seconds through super-linear regex backtracking.",
+      "tags": [
+        "Python",
+        "DoS"
+      ],
+      "snippet": "SG_ line regex\n  (.+?) +(.+?) *:\n  ~O(n^5) backtracking\n  → CPU exhaustion DoS",
+      "featured": false,
+      "state": "fix PR open",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Heap OOB write in the UNI v5 loader",
+      "repo": "sezero/mikmod #93",
+      "url": "https://github.com/sezero/mikmod/issues/93",
+      "note": "fixed upstream, credited · CVE requested from MITRE",
+      "summary": "A wrong realloc condition caused out-of-bounds writes and an uninitialized free.",
+      "tags": [
+        "C",
+        "Memory safety"
+      ],
+      "snippet": "loadinstr5()  UNI v5\n  wh[] grows by 64\n  realloc check off by u\n  → heap OOB write, bad free",
+      "featured": true,
+      "state": "fixed",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Heap overflow in the ALZ local file header parser",
+      "repo": "unalz 0.65",
+      "url": "https://gist.github.com/jhtrace/21fccc71f589ce8dda77e23dd414aa1c",
+      "note": "unmaintained upstream, CVE requested from MITRE",
+      "summary": "A filename length of 0xFFFF in a signed short became -1, so malloc(0) passed the NULL check and the read copied archive bytes until EOF. Reached by just listing an archive, and it bypasses the CVE-2005-3862 fix.",
+      "tags": [
+        "C++",
+        "Memory safety"
+      ],
+      "snippet": "ReadLocalFileheader()\n  SHORT len = 0xFFFF  (-1)\n  malloc(len + 1) = malloc(0)\n  → heap OOB write",
+      "featured": false,
+      "state": "CVE requested",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Heap OOB read in MMCMP unpacking",
+      "repo": "Konstanty/libmodplug #113",
+      "url": "https://github.com/Konstanty/libmodplug/issues/113",
+      "note": "fixed in 941008d",
+      "summary": "A residual case left after an earlier fix read a subblock header past the buffer.",
+      "tags": [
+        "C++",
+        "Memory safety"
+      ],
+      "snippet": "MMCMP_Unpack()\n  read subblock header\n  before bounds check ✗\n  fixed in 941008d",
+      "featured": false,
+      "state": "fixed",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "OOB read in XML archive signature check",
+      "repo": "boostorg/serialization #392",
+      "url": "https://github.com/boostorg/serialization/issues/392",
+      "note": "fixed in #394",
+      "summary": "A twin of an earlier bug that the original fix missed.",
+      "tags": [
+        "C++",
+        "Boost"
+      ],
+      "snippet": "basic_xml_grammar::init()\n  signature check\n  reads past input ✗\n  missed twin of #257",
+      "featured": true,
+      "state": "fixed",
+      "date": "Nov 2026"
+    },
+    {
+      "title": "Unbounded recursion on cyclic registry subkey lists",
+      "repo": "williballenthin/python-registry #114",
+      "url": "https://github.com/williballenthin/python-registry/issues/114",
+      "note": "fixed in a0d5698",
+      "summary": "A self-referencing hive caused a stack-exhaustion DoS.",
+      "tags": [
+        "Python",
+        "Windows Registry"
+      ],
+      "snippet": "ri → ri → ri → …\n  RecursionError\n  fix: reject nested ri lists",
+      "featured": false,
+      "state": "fixed",
+      "date": "Nov 2026"
+    }
+  ]
+}

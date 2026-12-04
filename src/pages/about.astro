@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import AdvisoryTable from '../components/AdvisoryTable.astro';
+import profile from '../data/profile.json';
+import cv from '../data/cv.json';
+
+const base = import.meta.env.BASE_URL;
+const sections = [
+  ['about', 'About'], ['advisories', 'Advisories'], ['reports', 'Security Reports'],
+];
+---
+<Base title="About" current="about" description={profile.biography}>
+  <div class="cv">
+    <aside class="cv-side">
+      <img class="cv-photo" src={`${base}avatar.png`} alt="Pixel-art avatar" width="96" height="96" />
+      <h1>{profile.name}</h1>
+      <p>{profile.role}</p>
+      <div class="cv-cta"><a class="btn" href={profile.github}>GitHub</a><a class="btn" href={base}>Home</a></div>
+      <nav aria-label="Sections">{sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+    </aside>
+    <div class="cv-main">
+      <section id="about"><h2>About</h2><p style="margin:0;max-width:62ch">{profile.biography}</p></section>
+
+      <section id="advisories"><h2>Security Advisories</h2><AdvisoryTable /></section>
+
+      <section id="reports"><h2>Open Source Security Reports</h2>
+        <ul class="plain">{cv.reports.map((r) => (
+          <li><span>{r.url ? <a href={r.url}>{r.title}</a> : r.title}<span class="s">{r.repo} · {r.note}</span></span><span class="d">{r.date}</span></li>
+        ))}</ul>
+      </section>
+    </div>
+  </div>
+</Base>

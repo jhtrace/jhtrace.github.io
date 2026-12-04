@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import AdvisoryTable from '../components/AdvisoryTable.astro';
+import PostList from '../components/PostList.astro';
+import profile from '../data/profile.json';
+import cv from '../data/cv.json';
+import { getPublishedPosts } from '../lib/posts';
+
+const base = import.meta.env.BASE_URL;
+const posts = (await getPublishedPosts()).slice(0, 4);
+const featured = cv.reports.filter((r) => r.featured).slice(0, 3);
+---
+<Base current="home">
+  <div class="hero-row">
+    <section class="hero">
+      <span class="status">{profile.status}</span>
+      <h1>{profile.headline} <span>{profile.headlineAccent}</span></h1>
+      <p>{profile.intro}</p>
+      <div class="cta">
+        <a class="btn primary" href={`${base}about/`}>About</a>
+        <a class="btn" href={profile.github}>GitHub</a>
+      </div>
+    </section>
+    <img class="portrait" src={`${base}avatar.png`} alt="Pixel-art avatar" width="220" height="220" />
+  </div>
+
+  <section id="advisories">
+    <h2>Security advisories <a href={`${base}about/#advisories`}>Full record →</a></h2>
+    <AdvisoryTable />
+  </section>
+
+  <section>
+    <h2>Reported and fixed upstream <a href={`${base}about/#reports`}>All reports →</a></h2>
+    <div class="grid">
+      {featured.map((r) => (
+        <a class="card" href={r.url}>
+          <div class="thumb">{r.snippet}</div>
+          <span class="repo">{r.repo} · {r.state} · {r.date}</span>
+          <h3>{r.title}</h3>
+          <p>{r.summary}</p>
+          <div class="chips">{r.tags.map((t) => <span class="chip">{t}</span>)}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Writing <a href={`${base}blog/`}>All posts →</a></h2>
+    <PostList posts={posts} />
+  </section>
+</Base>

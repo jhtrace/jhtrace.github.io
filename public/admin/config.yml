@@ -1,0 +1,92 @@
+# Web editor at /admin. Sign-in is through GitHub, so GitHub's own
+# two-factor authentication (GitHub Mobile approval or an authenticator app)
+# applies to every login. Only accounts with write access to this repo can save.
+backend:
+  name: github
+  repo: jhtrace/jhtrace.github.io
+  branch: main
+  # OAuth relay (Sveltia CMS Authenticator on Cloudflare Workers). See README.
+  base_url: https://sveltia-cms-auth.wlgns2756.workers.dev
+
+site_url: https://jhtrace.github.io
+display_url: https://jhtrace.github.io
+logo_url: /avatar.png
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { name: description, label: Summary, widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: site
+    label: Profile & reports
+    editor: { preview: false }
+    files:
+      - name: profile
+        label: Profile
+        file: src/data/profile.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: handle, label: Handle, widget: string }
+          - { name: role, label: Role, widget: string }
+          - { name: status, label: Status line, widget: string }
+          - { name: github, label: GitHub URL, widget: string }
+          - { name: headline, label: Headline, widget: string }
+          - { name: headlineAccent, label: Headline accent, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: biography, label: Biography, widget: text }
+      - name: cv
+        label: Security record
+        file: src/data/cv.json
+        fields:
+          - { name: updated, label: Last updated, widget: string }
+          - name: advisories
+            label: Security advisories / CVEs
+            widget: list
+            summary: "{{id}} · {{product}}"
+            fields:
+              - { name: id, label: "CVE or GHSA ID", widget: string }
+              - { name: url, label: Link, widget: string, required: false }
+              - { name: product, label: Product, widget: string }
+              - { name: summary, label: Vulnerability, widget: string }
+              - { name: severity, label: "Severity (official only)", widget: select, options: ["", Low, Medium, High, Critical], required: false }
+              - { name: cvss, label: "CVSS score (official only)", widget: number, value_type: float, required: false }
+              - { name: status, label: Status, widget: select, options: [Published, Fixed, Accepted, "Accepted (private)", Reported] }
+              - { name: date, label: "Date (e.g. Nov 2026)", widget: string }
+          - name: reports
+            label: Open source security reports
+            widget: list
+            summary: "{{repo}} · {{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: repo, label: "Repo and issue", widget: string }
+              - { name: url, label: Link, widget: string }
+              - { name: note, label: Outcome, widget: string }
+              - { name: summary, label: Summary, widget: string }
+              - { name: tags, label: Tags, widget: list }
+              - { name: snippet, label: Card snippet, widget: text, required: false }
+              - { name: state, label: State, widget: select, options: [fixed, fix PR open, reported] }
+              - { name: date, label: "Date (e.g. Nov 2026)", widget: string }
+              - { name: featured, label: Show on home page, widget: boolean, default: false }
+      - name: seo
+        label: Search (Google)
+        file: src/data/seo.json
+        fields:
+          - { name: siteName, label: Site name shown in search, widget: string }
+          - { name: alternateNames, label: Other names people search, widget: list, required: false }
+          - { name: googleSiteVerification, label: Google Search Console verification code, widget: string, required: false, hint: "Only the content value of the meta tag, e.g. AbC123..." }
+          - { name: sameAs, label: Profile links (GitHub etc.), widget: list, required: false }
