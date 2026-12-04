@@ -1,13 +1,13 @@
 # jhtrace.github.io
 
-Personal site of Jeehoon Kim: profile, CV, security advisories and writing.
+Personal site of jhtrace: kernel and Windows notes, security advisories and writing.
 Built with [Astro](https://astro.build) and deployed to GitHub Pages.
 
 ## Edit content
 
 - **Web editor:** open `https://jhtrace.github.io/admin/` and sign in with GitHub.
-  Posts, profile and CV are all editable there. Saving commits to `main`, which redeploys the site.
-- **By hand:** posts live in `src/content/posts/*.md`; profile and CV in `src/data/profile.json` and `src/data/cv.json`.
+  Posts, profile and the security record are all editable there. Saving commits to `main`, which redeploys the site.
+- **By hand:** posts live in `src/content/posts/*.md`; profile and security record in `src/data/profile.json` and `src/data/cv.json`.
 
 ## Writing posts
 
