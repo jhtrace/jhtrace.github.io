@@ -99,6 +99,21 @@
       "date": "Nov 2026"
     },
     {
+      "title": "Stack overflow converting nested input to msgpack variant",
+      "repo": "msgpack/msgpack-c #1234",
+      "url": "https://github.com/msgpack/msgpack-c/issues/1234",
+      "note": "confirmed by the maintainer, fix in progress",
+      "summary": "Deeply nested input that passes the default unpack limits overflowed the stack when converted to msgpack::type::variant.",
+      "tags": [
+        "C++",
+        "DoS"
+      ],
+      "snippet": "as<variant>() / convert()\n  recurse per nesting level\n  no depth bound ✗\n  → stack overflow",
+      "featured": false,
+      "state": "confirmed",
+      "date": "Nov 2026"
+    },
+    {
       "title": "Polynomial ReDoS in the DBC signal-line parser",
       "repo": "ebroecker/canmatrix #951",
       "url": "https://github.com/ebroecker/canmatrix/issues/951",
