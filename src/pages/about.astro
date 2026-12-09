@@ -6,7 +6,7 @@ import cv from '../data/cv.json';
 
 const base = import.meta.env.BASE_URL;
 const sections = [
-  ['about', 'About'], ['advisories', 'Advisories'], ['reports', 'Security Reports'],
+  ['about', 'About'], ['advisories', 'Advisories'], ['reports', 'Security Reports'], ['contributions', 'Contributions'],
 ];
 ---
 <Base title="About" current="about" description={profile.biography}>
@@ -26,6 +26,13 @@ const sections = [
       <section id="reports"><h2>Open Source Security Reports</h2>
         <ul class="plain">{cv.reports.map((r) => (
           <li><span>{r.url ? <a href={r.url}>{r.title}</a> : r.title}<span class="s">{r.repo} · {r.note}</span></span><span class="d">{r.date}</span></li>
+        ))}</ul>
+      </section>
+
+      <section id="contributions"><h2>Open Source Contributions</h2>
+        <p class="lead-note">Merged pull requests in upstream projects. Security fixes also appear under <a href="#reports">Security Reports</a>.</p>
+        <ul class="plain">{(cv.contributions ?? []).map((c) => (
+          <li><span><a href={c.url}>{c.title}</a><span class="s">{c.repo} · {c.kind} · {c.summary}</span></span><span class="d">{c.date}</span></li>
         ))}</ul>
       </section>
     </div>

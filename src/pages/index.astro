@@ -8,6 +8,7 @@ import { getPublishedPosts } from '../lib/posts';
 
 const base = import.meta.env.BASE_URL;
 const posts = (await getPublishedPosts()).slice(0, 4);
+const contributions = (cv.contributions ?? []).slice(0, 5);
 const featured = cv.reports.filter((r) => r.featured).slice(0, 3);
 ---
 <Base current="home">
@@ -42,6 +43,13 @@ const featured = cv.reports.filter((r) => r.featured).slice(0, 3);
         </a>
       ))}
     </div>
+  </section>
+
+  <section id="contributions">
+    <h2>Open source contributions <a href={`${base}about/#contributions`}>All contributions →</a></h2>
+    <ul class="plain contrib">{contributions.map((c) => (
+      <li><span><a href={c.url}>{c.title}</a><span class="s">{c.repo} · merged</span></span><span class="chip">{c.kind}</span></li>
+    ))}</ul>
   </section>
 
   <section>
