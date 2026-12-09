@@ -82,6 +82,18 @@ collections:
               - { name: state, label: State, widget: select, options: [fixed, fix PR open, reported] }
               - { name: date, label: "Date (e.g. Nov 2026)", widget: string }
               - { name: featured, label: Show on home page, widget: boolean, default: false }
+          - name: contributions
+            label: Open source contributions (merged PRs)
+            widget: list
+            required: false
+            summary: "{{repo}} · {{title}}"
+            fields:
+              - { name: title, label: PR title, widget: string }
+              - { name: repo, label: "Repo and PR number", widget: string }
+              - { name: url, label: Link, widget: string }
+              - { name: kind, label: Kind, widget: select, options: ["Security fix", "Bug fix", Feature, Packaging, Docs] }
+              - { name: summary, label: Summary, widget: string }
+              - { name: date, label: "Date (e.g. Nov 2026)", widget: string }
       - name: seo
         label: Search (Google)
         file: src/data/seo.json
