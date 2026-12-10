@@ -211,7 +211,8 @@
       "url": "https://github.com/microsoft/vcpkg/pull/55437",
       "kind": "Packaging",
       "summary": "Moved the vcpkg port to a maintained fork of the Unicode library, bringing it to 1.7.0 with the same CMake package and target.",
-      "date": "Dec 2026"
+      "date": "Dec 2026",
+      "post": "vcpkg-uni-algo-maintained-fork"
     },
     {
       "title": "Bound the digit buffer in the PNM ASCII reader",
@@ -219,7 +220,8 @@
       "url": "https://github.com/boostorg/gil/pull/822",
       "kind": "Security fix",
       "summary": "Stops a long digit run in an ASCII PNM file from overflowing a fixed stack buffer.",
-      "date": "Nov 2026"
+      "date": "Nov 2026",
+      "post": "boost-gil-pnm-ascii-overflow"
     },
     {
       "title": "Bound TARGA RLE chunk writes to the decoded image buffer",
@@ -227,7 +229,8 @@
       "url": "https://github.com/boostorg/gil/pull/821",
       "kind": "Security fix",
       "summary": "Checks every RLE chunk against the remaining buffer, so a crafted .tga can no longer write past the heap image.",
-      "date": "Nov 2026"
+      "date": "Nov 2026",
+      "post": "boost-gil-targa-rle-overflow"
     },
     {
       "title": "Reject nested RI subkey lists to prevent unbounded recursion",
@@ -235,7 +238,8 @@
       "url": "https://github.com/williballenthin/python-registry/pull/115",
       "kind": "Bug fix",
       "summary": "A self-referencing ri list in a crafted hive no longer recurses until RecursionError; it raises ParseException instead.",
-      "date": "Nov 2026"
+      "date": "Nov 2026",
+      "post": "python-registry-ri-recursion"
     }
   ]
 }
