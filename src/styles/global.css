@@ -110,6 +110,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .vc .plain li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; padding: 12px 0; border-top: 1px solid var(--c-rule); align-items: baseline; }
 .vc .plain li:last-child { border-bottom: 1px solid var(--c-rule); }
 .vc .plain .s { display: block; font-size: 14px; color: var(--c-muted); }
+.vc .plain .s a { color: var(--c-accent); }
 .vc .plain time, .vc .plain .d { font-size: 14px; color: var(--c-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .vc .plain.contrib .chip { align-self: center; justify-self: start; white-space: nowrap; }
 .vc .lead-note { margin: 0 0 12px; font-size: 14px; color: var(--c-muted); }
