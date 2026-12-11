@@ -5,8 +5,11 @@ import profile from '../data/profile.json';
 import cv from '../data/cv.json';
 
 const base = import.meta.env.BASE_URL;
+const projects = cv.projects ?? [];
+const merged = (cv.contributions ?? []).filter((c) => (c.status ?? 'merged') === 'merged');
+const inReview = (cv.contributions ?? []).filter((c) => c.status === 'in review');
 const sections = [
-  ['about', 'About'], ['advisories', 'Advisories'], ['reports', 'Security Reports'], ['contributions', 'Contributions'],
+  ['about', 'About'], ['projects', 'Projects'], ['advisories', 'Advisories'], ['reports', 'Security Reports'], ['contributions', 'Contributions'],
 ];
 ---
 <Base title="About" current="about" description={profile.biography}>
@@ -21,6 +24,12 @@ const sections = [
     <div class="cv-main">
       <section id="about"><h2>About</h2><p style="margin:0;max-width:62ch">{profile.biography}</p></section>
 
+      <section id="projects"><h2>Projects</h2>
+        <ul class="plain">{projects.map((p) => (
+          <li><span><a href={p.url}>{p.name}</a><span class="s">{p.tagline} · {p.summary}</span></span><span class="d">{p.tags[0]}</span></li>
+        ))}</ul>
+      </section>
+
       <section id="advisories"><h2>Security Advisories</h2><AdvisoryTable /></section>
 
       <section id="reports"><h2>Open Source Security Reports</h2>
@@ -30,10 +39,17 @@ const sections = [
       </section>
 
       <section id="contributions"><h2>Open Source Contributions</h2>
-        <p class="lead-note">Merged pull requests in upstream projects. Security fixes also appear under <a href="#reports">Security Reports</a>.</p>
-        <ul class="plain">{(cv.contributions ?? []).map((c) => (
+        <p class="lead-note">Pull requests in upstream projects. Security fixes also appear under <a href="#reports">Security Reports</a>.</p>
+        <h3 class="sub">Merged</h3>
+        <ul class="plain">{merged.map((c) => (
           <li><span><a href={c.url}>{c.title}</a><span class="s">{c.repo} · {c.kind} · {c.summary}{c.post && <> · <a href={`${base}blog/${c.post}/`}>Write-up</a></>}</span></span><span class="d">{c.date}</span></li>
         ))}</ul>
+        {inReview.length > 0 && <>
+          <h3 class="sub">In review</h3>
+          <ul class="plain">{inReview.map((c) => (
+            <li><span><a href={c.url}>{c.title}</a><span class="s">{c.repo} · {c.kind} · {c.summary}</span></span><span class="d">{c.date}</span></li>
+          ))}</ul>
+        </>}
       </section>
     </div>
   </div>

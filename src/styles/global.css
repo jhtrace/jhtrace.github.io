@@ -114,6 +114,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .vc .plain time, .vc .plain .d { font-size: 14px; color: var(--c-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .vc .plain.contrib .chip { align-self: center; justify-self: start; white-space: nowrap; }
 .vc .lead-note { margin: 0 0 12px; font-size: 14px; color: var(--c-muted); }
+.vc h3.sub { margin: 20px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--c-muted); }
+.vc .lead-note.more { margin: 12px 0 0; }
+.vc .lead-note.more a { color: var(--c-accent); }
 .vc .card .repo { font-size: 13px; color: var(--c-muted); }
 @media (max-width: 480px) { .vc .plain li { grid-template-columns: minmax(0,1fr); gap: 2px; } }
 
