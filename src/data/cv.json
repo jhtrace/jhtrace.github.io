@@ -1,5 +1,33 @@
 {
   "updated": "2026-12",
+  "projects": [
+    {
+      "name": "pdbtop",
+      "url": "https://github.com/jhtrace/pdbtop",
+      "tagline": "A live top for the functions in your Windows programs",
+      "summary": "CPU time, heap growth and thread waits by call stack, with source lines from your PDBs. Works live on a running process or from its first moment. One exe, no trace files.",
+      "tags": [
+        "Rust",
+        "Windows",
+        "ETW",
+        "Profiler"
+      ],
+      "snippet": "pdbtop  your-app.exe\n  CPU · heap · waits\n  by call stack\n  → file:line from your PDBs\n  one exe, live"
+    },
+    {
+      "name": "buildwhy",
+      "url": "https://github.com/jhtrace/buildwhy",
+      "tagline": "Why is the clean build of your CMake project slow?",
+      "summary": "Measures a clean build, ranks the #include lines and duplicated template code that cost the most, and estimates the seconds saved by replaying the real build log. Make or Ninja, GCC or clang, no build changes.",
+      "tags": [
+        "Rust",
+        "CMake",
+        "C++",
+        "Build performance"
+      ],
+      "snippet": "buildwhy measure\n  fmt tests · 27 s · 4 cores\n  41% of object code\n  dropped by the linker\n  → includes to fix first"
+    }
+  ],
   "advisories": [
     {
       "id": "GHSA-qc79-25h3-278f",
@@ -216,13 +244,23 @@
   ],
   "contributions": [
     {
+      "title": "Update uni_algo to v1.7.0",
+      "repo": "xmake-io/xmake-repo #11455",
+      "url": "https://github.com/xmake-io/xmake-repo/pull/11455",
+      "kind": "Packaging",
+      "status": "merged",
+      "summary": "Brought the Xmake package to 1.7.0 from the maintained fork.",
+      "date": "Dec 2026"
+    },
+    {
       "title": "Update uni-algo to 1.7.0 and switch the port to the maintained fork",
       "repo": "microsoft/vcpkg #55437",
       "url": "https://github.com/microsoft/vcpkg/pull/55437",
       "kind": "Packaging",
       "summary": "Moved the vcpkg port to a maintained fork of the Unicode library, bringing it to 1.7.0 with the same CMake package and target.",
       "date": "Dec 2026",
-      "post": "vcpkg-uni-algo-maintained-fork"
+      "post": "vcpkg-uni-algo-maintained-fork",
+      "status": "merged"
     },
     {
       "title": "Bound the digit buffer in the PNM ASCII reader",
@@ -231,7 +269,8 @@
       "kind": "Security fix",
       "summary": "Stops a long digit run in an ASCII PNM file from overflowing a fixed stack buffer.",
       "date": "Nov 2026",
-      "post": "boost-gil-pnm-ascii-overflow"
+      "post": "boost-gil-pnm-ascii-overflow",
+      "status": "merged"
     },
     {
       "title": "Bound TARGA RLE chunk writes to the decoded image buffer",
@@ -240,7 +279,8 @@
       "kind": "Security fix",
       "summary": "Checks every RLE chunk against the remaining buffer, so a crafted .tga can no longer write past the heap image.",
       "date": "Nov 2026",
-      "post": "boost-gil-targa-rle-overflow"
+      "post": "boost-gil-targa-rle-overflow",
+      "status": "merged"
     },
     {
       "title": "Reject nested RI subkey lists to prevent unbounded recursion",
@@ -249,7 +289,62 @@
       "kind": "Bug fix",
       "summary": "A self-referencing ri list in a crafted hive no longer recurses until RecursionError; it raises ParseException instead.",
       "date": "Nov 2026",
-      "post": "python-registry-ri-recursion"
+      "post": "python-registry-ri-recursion",
+      "status": "merged"
+    },
+    {
+      "title": "uni-algo: 1.2.0 -> 1.7.0",
+      "repo": "NixOS/nixpkgs #599687",
+      "url": "https://github.com/NixOS/nixpkgs/pull/599687",
+      "kind": "Packaging",
+      "summary": "Moves the Nix package to the maintained fork and updates it to 1.7.0.",
+      "date": "Dec 2026",
+      "status": "in review"
+    },
+    {
+      "title": "uni-algo: new package (1.7.0)",
+      "repo": "msys2/MINGW-packages #34309",
+      "url": "https://github.com/msys2/MINGW-packages/pull/34309",
+      "kind": "Packaging",
+      "summary": "Adds the Unicode library to MSYS2, building the shared library and running its own test suite.",
+      "date": "Dec 2026",
+      "status": "in review"
+    },
+    {
+      "title": "jhtrace-uni-algo: new recipe (1.7.0)",
+      "repo": "conan-io/conan-center-index #31625",
+      "url": "https://github.com/conan-io/conan-center-index/pull/31625",
+      "kind": "Packaging",
+      "summary": "Adds the maintained fork to ConanCenter as its own recipe, leaving the existing uni-algo recipe untouched.",
+      "date": "Dec 2026",
+      "status": "in review"
+    },
+    {
+      "title": "Fix heap overflow in MSC decoder and OOB pattern index in CmodPlayer",
+      "repo": "adplug/adplug #306",
+      "url": "https://github.com/adplug/adplug/pull/306",
+      "kind": "Security fix",
+      "summary": "Bounds the MSC RLE decoder to its block buffer and checks pattern indexes, fixing two crashes reachable through normal playback.",
+      "date": "Nov 2026",
+      "status": "in review"
+    },
+    {
+      "title": "Fix heap out-of-bounds writes in BEM module loader",
+      "repo": "8bitbubsy/ft2-clone #97",
+      "url": "https://github.com/8bitbubsy/ft2-clone/pull/97",
+      "kind": "Security fix",
+      "summary": "Clamps file-controlled sample and track counts so a crafted module can no longer write past fixed buffers while loading.",
+      "date": "Nov 2026",
+      "status": "in review"
+    },
+    {
+      "title": "Don't write extracted files through a symbolic link",
+      "repo": "srikanth-lingala/zip4j #600",
+      "url": "https://github.com/srikanth-lingala/zip4j/pull/600",
+      "kind": "Security fix",
+      "summary": "Stops a file entry from being written through an existing or dangling symlink to a path outside the destination.",
+      "date": "Nov 2026",
+      "status": "in review"
     }
   ]
 }

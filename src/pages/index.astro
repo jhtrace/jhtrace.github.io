@@ -8,7 +8,10 @@ import { getPublishedPosts } from '../lib/posts';
 
 const base = import.meta.env.BASE_URL;
 const posts = (await getPublishedPosts()).slice(0, 4);
-const contributions = (cv.contributions ?? []).slice(0, 5);
+const projects = cv.projects ?? [];
+const merged = (cv.contributions ?? []).filter((c) => (c.status ?? 'merged') === 'merged');
+const inReview = (cv.contributions ?? []).filter((c) => c.status === 'in review');
+const contributions = merged.slice(0, 5);
 const featured = cv.reports.filter((r) => r.featured).slice(0, 3);
 ---
 <Base current="home">
@@ -24,6 +27,23 @@ const featured = cv.reports.filter((r) => r.featured).slice(0, 3);
     </section>
     <img class="portrait" src={`${base}avatar.png`} alt="Avatar" width="220" height="220" />
   </div>
+
+  {projects.length > 0 && (
+    <section id="projects">
+      <h2>Projects <a href={`${base}about/#projects`}>All projects →</a></h2>
+      <div class="grid">
+        {projects.map((p) => (
+          <a class="card" href={p.url}>
+            <div class="thumb">{p.snippet}</div>
+            <span class="repo">github.com/jhtrace/{p.name}</span>
+            <h3>{p.name}: {p.tagline}</h3>
+            <p>{p.summary}</p>
+            <div class="chips">{p.tags.map((t) => <span class="chip">{t}</span>)}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section id="advisories">
     <h2>Security advisories <a href={`${base}about/#advisories`}>Full record →</a></h2>
@@ -50,6 +70,9 @@ const featured = cv.reports.filter((r) => r.featured).slice(0, 3);
     <ul class="plain contrib">{contributions.map((c) => (
       <li><span><a href={c.url}>{c.title}</a><span class="s">{c.repo} · merged{c.post && <> · <a href={`${base}blog/${c.post}/`}>Write-up</a></>}</span></span><span class="chip">{c.kind}</span></li>
     ))}</ul>
+    {inReview.length > 0 && (
+      <p class="lead-note more">Plus {inReview.length} more pull request{inReview.length === 1 ? '' : 's'} in review: {inReview.map((c, i) => <>{i > 0 && ', '}<a href={c.url}>{c.repo}</a></>)}.</p>
+    )}
   </section>
 
   <section>
