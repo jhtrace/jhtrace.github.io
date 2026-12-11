@@ -107,7 +107,7 @@ To make sure this stays fixed, CI now installs the library on Linux and Windows 
 
 ## Why fix the library instead of the port
 
-The quick way through the review would have been a patch in the port: add `UNI_ALGO_DLL_IMPORT` to the usage text, tell people to match `NDEBUG`, copy a license file in from somewhere else. All of that works for vcpkg users only, and every other package manager would have to rediscover it. Fixing it in the library meant one release (1.7.0) that every packager gets for free, and the vcpkg port stays a straight build of an upstream tag. The same 1.7.0 release is what I then submitted to conan-center, xmake-repo, MSYS2 and nixpkgs.
+The quick way through the review would have been a patch in the port: add `UNI_ALGO_DLL_IMPORT` to the usage text, tell people to match `NDEBUG`, copy a license file in from somewhere else. All of that works for vcpkg users only, and every other package manager would have to rediscover it. Fixing it in the library meant one release (1.7.0) that every packager gets for free, and the vcpkg port stays a straight build of an upstream tag. [Xmake also merged the same uni-algo 1.7.0 release into its dev package repository](https://github.com/xmake-io/xmake-repo/pull/11455). The Windows linking fixes I made in the library now carry over to both vcpkg and Xmake without separate package patches. I also submitted the same release to conan-center, MSYS2 and nixpkgs.
 
 ## Timeline
 
