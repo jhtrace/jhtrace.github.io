@@ -6,9 +6,9 @@
       "url": "https://github.com/zerok/webmentiond/security/advisories/GHSA-qc79-25h3-278f",
       "product": "webmentiond",
       "summary": "Unauthenticated server-side request forgery",
-      "severity": "",
-      "cvss": null,
-      "status": "Published",
+      "severity": "High",
+      "cvss": 7.2,
+      "status": "Fixed",
       "date": "Dec 2026"
     },
     {
