@@ -2,6 +2,16 @@
   "updated": "2026-12",
   "advisories": [
     {
+      "id": "GHSA-qc79-25h3-278f",
+      "url": "",
+      "product": "webmentiond",
+      "summary": "Unauthenticated server-side request forgery",
+      "severity": "",
+      "cvss": null,
+      "status": "Accepted (private)",
+      "date": "Dec 2026"
+    },
+    {
       "id": "GHSA-66cg-m8x2-gh5g",
       "url": "https://github.com/Taskosaur/Taskosaur/security/advisories/GHSA-66cg-m8x2-gh5g",
       "product": "Taskosaur",
