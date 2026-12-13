@@ -326,7 +326,7 @@
       "kind": "Security fix",
       "summary": "Bounds the MSC RLE decoder to its block buffer and checks pattern indexes, fixing two crashes reachable through normal playback.",
       "date": "Nov 2026",
-      "status": "in review"
+      "status": "merged"
     },
     {
       "title": "Fix heap out-of-bounds writes in BEM module loader",
