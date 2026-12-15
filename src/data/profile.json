@@ -1,8 +1,8 @@
 {
   "name": "jhtrace",
   "handle": "jhtrace",
-  "role": "Kernel & Windows developer",
-  "status": "Kernel & Windows · low-level by choice",
+  "role": "Kernel developer",
+  "status": "Kernels · low-level by choice",
   "github": "https://github.com/jhtrace",
   "headline": "I like kernels,",
   "headlineAccent": "and fixing the bugs I find.",
