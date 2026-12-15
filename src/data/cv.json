@@ -317,7 +317,7 @@
       "kind": "Packaging",
       "summary": "Adds the maintained fork to ConanCenter as its own recipe, leaving the existing uni-algo recipe untouched.",
       "date": "Dec 2026",
-      "status": "in review"
+      "status": "merged"
     },
     {
       "title": "Fix heap overflow in MSC decoder and OOB pattern index in CmodPlayer",
