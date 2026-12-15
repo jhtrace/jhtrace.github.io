@@ -104,7 +104,8 @@
       "snippet": "handleEvent()  0xAn\n  reserve_note_att[note]\n  note not masked to 7 bits ✗\n  → heap OOB write",
       "featured": false,
       "state": "fixed",
-      "date": "Dec 2026"
+      "date": "Dec 2026",
+      "post": "libadlmidi-aftertouch-oob-write"
     },
     {
       "title": "Heap overflow in the TARGA RLE reader",
@@ -164,7 +165,8 @@
       "snippet": "SG_ line regex\n  (.+?) +(.+?) *:\n  ~O(n^5) backtracking\n  → CPU exhaustion DoS",
       "featured": false,
       "state": "fixed",
-      "date": "Nov 2026"
+      "date": "Nov 2026",
+      "post": "canmatrix-dbc-signal-redos"
     },
     {
       "title": "Heap OOB write in the UNI v5 loader",
@@ -179,7 +181,8 @@
       "snippet": "loadinstr5()  UNI v5\n  wh[] grows by 64\n  realloc check off by u\n  → heap OOB write, bad free",
       "featured": true,
       "state": "fixed",
-      "date": "Nov 2026"
+      "date": "Nov 2026",
+      "post": "mikmod-uni5-realloc-check"
     },
     {
       "title": "Heap overflow in the ALZ local file header parser",
@@ -209,7 +212,8 @@
       "snippet": "MMCMP_Unpack()\n  read subblock header\n  before bounds check ✗\n  fixed in 941008d",
       "featured": false,
       "state": "fixed",
-      "date": "Nov 2026"
+      "date": "Nov 2026",
+      "post": "libmodplug-mmcmp-subblock-read"
     },
     {
       "title": "OOB read in XML archive signature check",
@@ -224,7 +228,8 @@
       "snippet": "basic_xml_grammar::init()\n  signature check\n  reads past input ✗\n  missed twin of #257",
       "featured": true,
       "state": "fixed",
-      "date": "Nov 2026"
+      "date": "Nov 2026",
+      "post": "boost-serialization-xml-signature-overread"
     },
     {
       "title": "Unbounded recursion on cyclic registry subkey lists",
@@ -326,7 +331,8 @@
       "kind": "Security fix",
       "summary": "Bounds the MSC RLE decoder to its block buffer and checks pattern indexes, fixing two crashes reachable through normal playback.",
       "date": "Nov 2026",
-      "status": "merged"
+      "status": "merged",
+      "post": "adplug-msc-protrack-playback-bugs"
     },
     {
       "title": "Fix heap out-of-bounds writes in BEM module loader",
