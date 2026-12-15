@@ -34,7 +34,7 @@ const sections = [
 
       <section id="reports"><h2>Open Source Security Reports</h2>
         <ul class="plain">{cv.reports.map((r) => (
-          <li><span>{r.url ? <a href={r.url}>{r.title}</a> : r.title}<span class="s">{r.repo} · {r.note}</span></span><span class="d">{r.date}</span></li>
+          <li><span>{r.url ? <a href={r.url}>{r.title}</a> : r.title}<span class="s">{r.repo} · {r.note}{r.post && <> · <a href={`${base}blog/${r.post}/`}>Write-up</a></>}</span></span><span class="d">{r.date}</span></li>
         ))}</ul>
       </section>
 
