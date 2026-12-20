@@ -34,9 +34,9 @@
       "url": "https://github.com/ardoviniandrea/ViniPlay/security/advisories/GHSA-xvhh-w5pr-jqc5",
       "product": "ViniPlay",
       "summary": "Authenticated OS command injection (RCE) in /api/vod/duration",
-      "severity": "",
-      "cvss": null,
-      "status": "Published",
+      "severity": "High",
+      "cvss": 8.8,
+      "status": "Fixed",
       "date": "Dec 2026"
     },
     {
