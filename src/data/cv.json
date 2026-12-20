@@ -30,6 +30,16 @@
   ],
   "advisories": [
     {
+      "id": "GHSA-xvhh-w5pr-jqc5",
+      "url": "https://github.com/ardoviniandrea/ViniPlay/security/advisories/GHSA-xvhh-w5pr-jqc5",
+      "product": "ViniPlay",
+      "summary": "Authenticated OS command injection (RCE) in /api/vod/duration",
+      "severity": "High",
+      "cvss": 8.8,
+      "status": "Fixed",
+      "date": "Dec 2026"
+    },
+    {
       "id": "GHSA-qc79-25h3-278f",
       "url": "https://github.com/zerok/webmentiond/security/advisories/GHSA-qc79-25h3-278f",
       "product": "webmentiond",
@@ -245,6 +255,21 @@
       "featured": false,
       "state": "fixed",
       "date": "Nov 2026"
+    },
+    {
+      "title": "Unbounded recursion in recurse_subkeys() on cyclic hives",
+      "repo": "mkorman90/regipy #361",
+      "url": "https://github.com/mkorman90/regipy/issues/361",
+      "note": "fixed in #365",
+      "summary": "recurse_subkeys() had no cycle guard, so a crafted hive caused a RecursionError (stack-exhaustion DoS).",
+      "tags": [
+        "Python",
+        "Windows Registry"
+      ],
+      "snippet": "recurse_subkeys()\n  no visited set ✗\n  → RecursionError",
+      "featured": false,
+      "state": "fixed",
+      "date": "Dec 2026"
     }
   ],
   "contributions": [
