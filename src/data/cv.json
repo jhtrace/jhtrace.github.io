@@ -329,7 +329,7 @@
       "kind": "Packaging",
       "summary": "Moves the Nix package to the maintained fork and updates it to 1.7.0.",
       "date": "Dec 2026",
-      "status": "in review"
+      "status": "merged"
     },
     {
       "title": "uni-algo: new package (1.7.0)",
