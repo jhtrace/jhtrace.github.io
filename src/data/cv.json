@@ -50,7 +50,7 @@
       "date": "Dec 2026"
     },
     {
-      "id": "GHSA-xvhh-w5pr-jqc5",
+      "id": "CVE-2026-157027",
       "url": "https://github.com/ardoviniandrea/ViniPlay/security/advisories/GHSA-xvhh-w5pr-jqc5",
       "product": "ViniPlay",
       "summary": "Authenticated OS command injection (RCE) in /api/vod/duration",
