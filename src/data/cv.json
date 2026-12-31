@@ -40,8 +40,8 @@
       "date": "Dec 2026"
     },
     {
-      "id": "GHSA-xvhh-w5pr-jqc5",
-      "url": "https://github.com/ardoviniandrea/ViniPlay/security/advisories/GHSA-xvhh-w5pr-jqc5",
+      "id": "CVE-2026-157027",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157027",
       "product": "ViniPlay",
       "summary": "Authenticated OS command injection (RCE) in /api/vod/duration",
       "severity": "High",
@@ -64,9 +64,9 @@
       "url": "https://github.com/Taskosaur/Taskosaur/security/advisories/GHSA-66cg-m8x2-gh5g",
       "product": "Taskosaur",
       "summary": "Cross-tenant IDOR in the automation module exposes other organizations' rules",
-      "severity": "",
-      "cvss": null,
-      "status": "Published",
+      "severity": "High",
+      "cvss": 7.1,
+      "status": "Fixed",
       "date": "Dec 2026"
     },
     {
@@ -76,7 +76,7 @@
       "summary": "Heap use-after-free in DWG R2004 section decoding",
       "severity": "Medium",
       "cvss": 6.1,
-      "status": "Published",
+      "status": "Fixed",
       "date": "Nov 2026"
     },
     {
@@ -86,7 +86,7 @@
       "summary": "Heap out-of-bounds read when encoding VBA_PROJECT from DXF",
       "severity": "Low",
       "cvss": 3.2,
-      "status": "Published",
+      "status": "Fixed",
       "date": "Nov 2026"
     },
     {
