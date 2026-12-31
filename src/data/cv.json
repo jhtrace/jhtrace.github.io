@@ -30,6 +30,16 @@
   ],
   "advisories": [
     {
+      "id": "GHSA-9rj3-cwr6-55wq",
+      "url": "",
+      "product": "FolderHost",
+      "summary": "Scope prefix confusion lets a user reach a sibling account's files",
+      "severity": "",
+      "cvss": null,
+      "status": "Accepted (private)",
+      "date": "Dec 2026"
+    },
+    {
       "id": "GHSA-f6gf-9qqv-6p2f",
       "url": "https://github.com/getsolus/eopkg/security/advisories/GHSA-f6gf-9qqv-6p2f",
       "product": "eopkg (Solus)",
@@ -41,7 +51,7 @@
     },
     {
       "id": "CVE-2026-157027",
-      "url": "https://www.cve.org/CVERecord?id=CVE-2026-157027",
+      "url": "https://github.com/ardoviniandrea/ViniPlay/security/advisories/GHSA-xvhh-w5pr-jqc5",
       "product": "ViniPlay",
       "summary": "Authenticated OS command injection (RCE) in /api/vod/duration",
       "severity": "High",
